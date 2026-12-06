@@ -27,7 +27,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 .mut{opacity:.74}
 
 /* Vidrio: una sola receta para todos los elementos interactivos */
-.pill,.chip,.trait,.opt,.note,.acc,.sw,.tag,.field{
+.pill,.chip,.trait,.opt,.note,.acc,.sw,.tag,.field,.glass-p{
   background:var(--glass);border:1px solid var(--glass-b);
   -webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
@@ -292,6 +292,25 @@ a.lk:hover{color:var(--chispa)}
   .leg input[type=range]{height:44px}
 }
 @media (hover:none){.trait:hover,.opt:hover,.sw:hover,.btn:hover{transform:none;box-shadow:none}}
+
+/* ---------- Numerología ---------- */
+.num{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(28px,4vw,70px);align-items:center}
+.num-o{display:grid;gap:10px;margin-top:20px}
+.num-o .opt{flex-direction:row;align-items:center;gap:18px;padding:14px 22px;border-radius:22px}
+.num-o .g{font:700 clamp(38px,4.4vw,60px)/1 var(--f-title);min-width:1.1em;text-align:center}
+.num-o .N{font-size:clamp(18px,1.7vw,22px)}
+.num-o .opt .ck{top:50%;transform:translateY(-50%)}
+.num-o .opt[aria-pressed="true"]{transform:none}
+.num-p{border-radius:32px;padding:clamp(24px,3vw,44px);min-height:340px;display:flex;flex-direction:column;justify-content:center;gap:16px}
+.num-big{font:700 clamp(96px,13vw,190px)/.9 var(--f-title);color:var(--chispa);letter-spacing:-.02em;display:flex;align-items:center;gap:20px}
+.num-big svg{height:clamp(70px,9vw,130px);width:auto;color:#fff}
+.num-p h3{font:700 clamp(22px,2.4vw,32px)/1.15 var(--f-title)}
+.num-p p{font-size:clamp(15.5px,1.3vw,18px);line-height:1.6;max-width:50ch}
+.num-w{display:flex;flex-wrap:wrap;gap:8px}
+.num-w span{padding:7px 13px;border-radius:999px;font:600 13.5px/1 var(--f-text);background:rgba(252,128,23,.2);border:1px solid rgba(252,128,23,.6)}
+.num-eq{margin-top:22px;font:600 clamp(16px,1.6vw,20px)/1.4 var(--f-title)}
+.num-eq em{font-style:normal;color:var(--chispa)}
+@media (max-width:900px){.num{grid-template-columns:1fr}.num-p{min-height:0}}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;transition-delay:0ms!important}
@@ -411,6 +430,25 @@ a.lk:hover{color:var(--chispa)}
 </section>
 
 <!-- 5 LEGIBILIDAD -->
+<!-- 4b NUMEROLOGÍA -->
+<section id="numerologia" data-title="Numerología">
+  <div class="num">
+    <div class="rv" style="--d:1">
+      <span class="tag">Numerología</span>
+      <h2 class="t" style="font-size:clamp(30px,3.8vw,54px);margin-bottom:16px">Una marca 8, con corazón 6</h2>
+      <p class="lead">Las fundadoras hicieron esta lectura al elegir el color y revisar el nombre. Es una capa simbólica que acompaña la estrategia, no una regla.</p>
+      <div class="num-o" id="numO" role="group" aria-label="Elegir número">
+        <button class="opt" data-n="8" aria-pressed="true"><span class="g">8</span><span><span class="pn">El nombre</span><span class="N" style="display:block">Qypher suma 8</span></span><span class="ck"></span></button>
+        <button class="opt" data-n="6" aria-pressed="false"><span class="g">6</span><span><span class="pn">El isotipo</span><span class="N" style="display:block">Q + Y suman 6</span></span><span class="ck"></span></button>
+        <button class="opt" data-n="inf" aria-pressed="false"><span class="g">∞</span><span><span class="pn">El color</span><span class="N" style="display:block">El naranja, color del 8</span></span><span class="ck"></span></button>
+      </div>
+    </div>
+    <div class="rv" style="--d:2"><div class="num-p glass-p" id="numP" aria-live="polite"></div>
+      <p class="num-eq" style="text-align:center">Autoridad del <em>8</em> + calidez del <em>6</em> = una marca <em>cercana, con autoridad</em>.</p>
+    </div>
+  </div>
+</section>
+
 <section id="legibilidad" data-title="Legibilidad">
   <h2 class="t rv" style="--d:0;font-size:clamp(30px,4vw,56px)">Del grande al pequeño</h2>
   <p class="lead rv mut" style="--d:1;margin-top:12px">En digital casi todo es pequeño. Mueve el control y revisa que las letras no se peguen y que el nombre se lea.</p>
@@ -489,11 +527,28 @@ a.lk:hover{color:var(--chispa)}
     {x1:'20%',y1:'-35%',x2:'60%',y2:'55%',x3:'-10%',y3:'60%',o3:.3,veil:.78},
     {x1:'45%',y1:'-10%',x2:'-15%',y2:'55%',x3:'55%',y3:'45%',o3:.35,veil:.62},
     {x1:'50%',y1:'-25%',x2:'-20%',y2:'45%',x3:'70%',y3:'62%',o3:.3,veil:.62},
+    {x1:'62%',y1:'-28%',x2:'-8%',y2:'50%',x3:'30%',y3:'58%',o3:.4,veil:.66},
     {x1:'30%',y1:'-40%',x2:'70%',y2:'40%',x3:'0%',y3:'55%',o3:.28,veil:.8},
     {x1:'60%',y1:'-35%',x2:'-10%',y2:'50%',x3:'40%',y3:'60%',o3:.3,veil:.8},
     {x1:'35%',y1:'-18%',x2:'55%',y2:'48%',x3:'-5%',y3:'62%',o3:.45,veil:.55}
   ];
   const scene=i=>{const s=scenes[i]||scenes[0],r=document.documentElement.style;for(const k in s)r.setProperty('--'+k,s[k])};
+
+
+  /* numerología */
+  (function(){
+    const D={
+      '8':{g:'8',h:'Autoridad, abundancia, expansión, liderazgo',p:'El nombre completo suma 8, y 8 es también el número de fundación de la marca. Es la parte sabia: criterio, rigor y ganas de crecer.',w:['Autoridad','Abundancia','Expansión','Liderazgo'],u:'Se nota en la voz: habla con criterio y nombra el problema real.'},
+      '6':{g:'6',h:'Cercanía, servicio, confianza',p:'La Q y la Y unidas en el isotipo suman 6. Suaviza la fuerza del 8: es la mano que acompaña, no el maestro que juzga.',w:['Cercanía','Servicio','Confianza'],u:'Se nota en el isotipo, que puede crecer como personaje de la marca.'},
+      'inf':{g:'∞',h:'El naranja y el ciclo que no termina',p:'Para las fundadoras, el naranja es el color que representa al 8, y el 8 acostado es el infinito. Además es un color casi ausente en tecnología, donde dominan los azules y morados.',w:['Infinito','Ciclo','Diferencia'],u:'Se nota en la idea de ciclo: Cuestiona, Cocrea, Comparte y vuelta a empezar.'}
+    };
+    const P=$('#numP'),O=$$('#numO .opt');
+    const show=k=>{const d=D[k];
+      P.innerHTML='<div class="num-big" aria-hidden="true">'+d.g+'</div><h3>'+d.h+'</h3><p>'+d.p+'</p><div class="num-w">'+d.w.map(w=>'<span>'+w+'</span>').join('')+'</div><p class="mut" style="font-size:14.5px">'+d.u+'</p>';
+      O.forEach(b=>b.setAttribute('aria-pressed',b.dataset.n===k))};
+    O.forEach(b=>b.addEventListener('click',()=>show(b.dataset.n)));
+    show('8');
+  })();
 
   /* navegación */
   const dots=$('#dots'), ml=$('#menuList');
