@@ -330,7 +330,7 @@ a.lk:hover{color:var(--chispa)}
 <div class="progress" id="progress" aria-hidden="true"></div>
 
 <header class="top">
-  <div class="where"><svg class="logo brand-l" viewBox="0 0 1415 382" role="img" aria-label="Qypher"><use href="#qy"/><use href="#rest"/></svg><span id="whereT">Brandbook</span></div>
+  <div class="where"><svg class="logo brand-l" viewBox="0 0 1415 382" role="img" aria-label="Qypher"><use href="#qy"/><use href="#rest"/></svg></div>
   <div class="top-r">
     <span class="count" id="count" aria-live="polite">01 / 08</span>
     <button class="pill" id="menuBtn" aria-haspopup="dialog" aria-controls="menu">Índice</button>
@@ -563,7 +563,6 @@ a.lk:hover{color:var(--chispa)}
   function setCur(i){
     cur=i;scene(i);
     $('#count').textContent=pad(i+1)+' / '+pad(secs.length);
-    $('#whereT').textContent=i===0?'Brandbook':secs[i].dataset.title;
     $('#progress').style.transform='scaleX('+((i+1)/secs.length)+')';
     $$('#dots button').forEach((b,j)=>b.setAttribute('aria-current',j===i));
     $$('#menuList a').forEach((a,j)=>a.setAttribute('aria-current',j===i));
