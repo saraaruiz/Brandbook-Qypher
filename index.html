@@ -111,7 +111,9 @@ a.lk:hover{color:var(--chispa)}
 
 /* 2 voz */
 .voz{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(28px,5vw,90px);align-items:center}
-.voz h2.t{font-size:clamp(40px,7vw,104px)}
+.voz h2.t{font-size:clamp(36px,6vw,88px);line-height:.98}
+.frases{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3vw,40px)}
+.frases .quote{margin:0;font-size:clamp(17px,1.7vw,23px);max-width:none}
 .voz h2.t em{font-style:normal;color:var(--chispa)}
 .quote{margin-top:28px;font:600 clamp(20px,2.2vw,29px)/1.28 var(--f-title);max-width:28ch}
 .traits{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
@@ -235,7 +237,8 @@ a.lk:hover{color:var(--chispa)}
 
 /* voz: arquetipo */
 .arch{margin-top:12px;max-width:52ch}.arch .tag{margin-bottom:8px}
-.arch p{font-size:14.5px;line-height:1.5;opacity:.92}
+.arch p{font-size:15px;line-height:1.5;opacity:.92}
+@media (max-width:900px){.frases{grid-template-columns:1fr}}
 /* legibilidad */
 .sz{width:100%;max-width:640px;accent-color:var(--chispa);height:32px;display:block}
 .szg{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
@@ -367,15 +370,14 @@ a.lk:hover{color:var(--chispa)}
   <div class="voz">
     <div>
       <h2 class="t"><span class="lm"><span style="--d:0">Cuestiona.</span></span><span class="lm"><span style="--d:1">Cocrea.</span></span><span class="lm"><span style="--d:2"><em>Comparte.</em></span></span></h2>
-      <p class="lead rv" style="--d:3;margin-top:24px">Debe sentirse como una marca cultural de tecnología orgánica: local, curiosa, humana, rigurosa, irreverente y con suficiente estilo para que la gente quiera pertenecer. Cercana, pero con autoridad.</p>
-      <p class="quote rv" style="--d:4">El factor de los que se atrevieron a preguntar.</p>
-      <div class="arch rv" style="--d:5"><span class="tag">Se une el lado rebelde y sabio</span><p>Arquetipo <b>Pionero Disruptivo</b>: <b>Explorador</b> pone la dirección, <b>Sabio</b> el rigor y <b>Rebelde</b> la frescura. Es lo que nos da cercanía sin perder autoridad.</p></div>
+      <p class="lead rv" style="--d:3;margin-top:20px">Una marca cultural de tecnología orgánica: local, curiosa, humana y rigurosa, con el estilo irreverente de quien pregunta. Cercana, pero con autoridad.</p>
+      <div class="arch rv" style="--d:4"><span class="tag">Se une el lado rebelde y sabio</span><p>Pionero Disruptivo: <b>Explorador</b> · <b>Sabio</b> · <b>Rebelde</b></p></div>
     </div>
     <div class="rv" style="--d:3">
       <div class="hintx">Rasgos de voz. Toca uno.</div>
       <div class="traits" id="traits" role="group" aria-label="Rasgos de voz"></div>
       <p class="trait-d" id="traitD" aria-live="polite"></p>
-      <p class="method">No es tarde. Es que dejaste de moverte.</p>
+      <div class="frases"><p class="quote">El factor de los que se atrevieron a preguntar.</p><p class="quote">No es tarde. Es que dejaste de moverte.</p></div>
     </div>
   </div>
 </section>
