@@ -383,14 +383,18 @@ a.lk:hover{color:var(--chispa)}
 .lb img{max-width:100%;max-height:92vh;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
 @media (max-width:900px){.pz{grid-template-columns:1fr}.pz-g.c2{grid-template-columns:1fr}.pz-g.c3{grid-template-columns:1fr 1fr}.pz-g.c3 .it:last-child{grid-column:1/-1;max-width:50%;justify-self:center}}
 
-/* cierre con foto */
-#cierre{position:relative;isolation:isolate;overflow:hidden;align-items:flex-start;text-align:left}
-#cierre::before{content:"";position:absolute;inset:0;z-index:-2;background:url(assets/piezas/cierre-foto.jpg) 62% center/cover no-repeat}
-#cierre::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(0,0,0,.88) 0%,rgba(0,0,0,.6) 32%,rgba(0,0,0,0) 62%),linear-gradient(0deg,rgba(0,0,0,.45),rgba(0,0,0,0) 35%)}
-#cierre .logo{margin-left:0;width:min(34%,400px)!important;margin-bottom:22px!important}
-#cierre h2.t{font-size:clamp(26px,2.4vw,44px)!important}
-@media (min-width:901px){#cierre{justify-content:flex-start;padding-top:clamp(96px,12vh,130px)}}
-@media (max-width:900px){#cierre::before{background-position:70% center}#cierre::after{background:linear-gradient(0deg,rgba(0,0,0,.85) 0%,rgba(0,0,0,.35) 55%,rgba(0,0,0,.55) 100%)}#cierre{justify-content:flex-end}#cierre .logo{width:min(70%,300px)!important}#cierre h2.t{font-size:clamp(26px,8vw,40px)!important}}
+/* cierre con imagen final */
+#cierre{position:relative;isolation:isolate;overflow:hidden;align-items:flex-start;text-align:left;padding:0}
+#cierre::before{content:"";position:absolute;inset:0;z-index:-1;background:#0a0402 url(assets/piezas/cierre-final.jpg) 50% 30%/cover no-repeat}
+#cierre .logo,#cierre h2.t,#cierre .lead{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:900px){
+#cierre{justify-content:flex-start;padding:96px var(--pad) 120px}
+#cierre::before{position:relative;inset:auto;display:block;width:100%;aspect-ratio:16/9;border-radius:18px;background-size:cover;z-index:0;order:0}
+#cierre .logo,#cierre h2.t,#cierre .lead{position:static;width:auto;height:auto;margin:0;overflow:visible;clip:auto;white-space:normal}
+#cierre .logo{width:min(70%,300px)!important;margin-top:36px!important;margin-bottom:22px!important}
+#cierre h2.t{font-size:clamp(26px,8vw,40px)!important}
+#cierre .lead{margin-top:16px}
+}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;transition-delay:0ms!important}
