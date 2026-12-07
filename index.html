@@ -141,11 +141,26 @@ a.lk:hover{color:var(--chispa)}
 #color{padding:92px var(--pad) 96px}
 #color h2.t{font-size:clamp(28px,min(3.4vw,5.2vh),48px)}
 #color .grad{height:clamp(80px,14vh,150px)}
-#color .grad-cap{max-width:110ch;margin:14px 0 16px;font-size:clamp(14px,min(1.2vw,2vh),17px)}
+#color .grad-cap{max-width:none;text-align:justify;margin:16px 0 8px;font-size:clamp(14px,min(1.2vw,2vh),17px);line-height:1.5}
+#color .sw-hint{font-size:13px;opacity:.7;margin:0 0 12px}
 #color .sw-g{gap:12px}
-#color .sw{aspect-ratio:auto;height:clamp(130px,25vh,260px);padding:16px}
+#color .sw{aspect-ratio:auto;height:clamp(140px,30vh,300px);padding:16px;position:relative}
 #color .sw-n{margin-top:10px}
 #color .sw-n span{font-size:13.5px;line-height:1.4}
+}
+.sw-hint,.sw .uso,.sw .ds{display:none}
+@media (hover:hover) and (min-width:901px){
+#color .sw-n{display:none}
+#color .sw-hint{display:block}
+#color .sw .uso{display:inline-flex;gap:6px;align-items:center;position:absolute;top:16px;right:16px;font:600 12px var(--f-text);padding:6px 10px;border-radius:999px;background:rgba(0,0,0,.22)}
+#color .sw.l .uso{background:rgba(0,0,0,.08)}
+#color .sw .uso i{font-style:normal;font-size:15px;line-height:1}
+#color .sw .ds{display:flex;flex-direction:column;justify-content:flex-end;gap:6px;position:absolute;inset:0;padding:18px;text-align:left;background:inherit;opacity:0;transition:opacity .35s var(--ease)}
+#color .sw .ds b{font:600 clamp(17px,1.5vw,21px) var(--f-title)}
+#color .sw .ds span{font-size:clamp(14px,1.2vw,16px);line-height:1.45}
+#color .sw .ds em{font:600 12.5px var(--f-text);font-style:normal;opacity:.75;margin-top:6px}
+#color .sw:hover .ds,#color .sw:focus-visible .ds{opacity:1}
+}
 }
 
 /* propuestas y versiones: escenario + probar sobre */
@@ -397,6 +412,7 @@ a.lk:hover{color:var(--chispa)}
   <h2 class="t rv" style="--d:0;margin-bottom:14px">Paleta de color</h2>
   <div class="grad rv" style="--d:1" role="img" aria-label="Degradado de Qypher: blanco, naranja, rojo, negro"></div>
   <p class="grad-cap rv" style="--d:2">El naranja es el color con el que Qypher se diferencia: energía y calidez en un sector dominado por azules y morados. El degradado lo pone en movimiento, de la luz al calor profundo y al negro, como la energía mínima que provoca un cambio. Se usa como fondo y atmósfera, no como relleno de texto.</p>
+  <p class="sw-hint">Pasa el cursor sobre un color para ver cómo se usa · clic para copiarlo</p>
   <div class="sw-g" id="swG"></div>
 </section>
 
@@ -630,7 +646,7 @@ a.lk:hover{color:var(--chispa)}
     const r=cr(c[0],txt);
     const b=document.createElement('button');b.className='sw'+(c[0]==='#FFFFFF'?' l':'');b.style.background=c[0];b.style.color=txt;
     b.setAttribute('aria-label','Copiar '+c[0]+' '+c[2]);
-    b.innerHTML='<span class="ratio">'+(txt==='#000000'?'Texto negro':'Texto blanco')+' '+r.toFixed(1)+':1 '+(r>=7?'AAA':r>=4.5?'AA':r>=3?'AA grande':'—')+'</span><span><span class="hex">'+c[0]+'</span><span class="rgb">RGB '+c[1]+' · toca para copiar</span></span>';
+    b.innerHTML='<span class="ratio">'+(txt==='#000000'?'Texto negro':'Texto blanco')+' '+r.toFixed(1)+':1 '+(r>=7?'AAA':r>=4.5?'AA':r>=3?'AA grande':'—')+'</span><span><span class="hex">'+c[0]+'</span><span class="rgb">RGB '+c[1]+' · clic para copiar</span></span><span class="uso" aria-hidden="true">Ver uso <i>+</i></span><span class="ds"><b>'+c[2]+'</b><span>'+c[3]+'</span><em>'+c[0]+' · clic para copiar</em></span>';
     b.onclick=async()=>{const ok=await copy(c[0]);toast(ok?'Copiado '+c[0]:c[0]+': selecciónalo y cópialo')};
     const n=document.createElement('div');n.className='sw-n';n.innerHTML='<b>'+c[2]+'</b><span>'+c[3]+'</span>';
     w.append(b,n);sg.appendChild(w);
