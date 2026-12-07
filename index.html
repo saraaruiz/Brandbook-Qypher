@@ -385,7 +385,7 @@ a.lk:hover{color:var(--chispa)}
 
 /* cierre */
 #cierre{position:relative;isolation:isolate;overflow:hidden;padding:0 var(--pad);justify-content:center;align-items:flex-start}
-#cierre::before{content:"";position:absolute;inset:0;z-index:-2;background:#0a0402 url(assets/piezas/cierre-bg.jpg) 70% 42%/cover no-repeat}
+#cierre::before{content:"";position:absolute;inset:0;z-index:-2;background:#0a0402 url(assets/piezas/cierre-bg.jpg) 70% 8%/cover no-repeat}
 #cierre::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(6,2,1,.92) 0%,rgba(6,2,1,.7) 30%,rgba(6,2,1,0) 58%),linear-gradient(0deg,rgba(6,2,1,.5),rgba(6,2,1,0) 30%)}
 #cierre .cz{width:100%;margin:0;padding:96px 0 120px}
 #cierre .cz-t{display:flex;flex-direction:column;font-size:clamp(46px,6.3vw,108px);line-height:.96;letter-spacing:-.035em;margin:18px 0 34px}
@@ -393,6 +393,14 @@ a.lk:hover{color:var(--chispa)}
 #cierre .cz-a .pill{background:rgba(255,255,255,.1);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 @media (min-width:901px) and (max-height:760px){#cierre .cz-t{font-size:clamp(40px,6.2vw,92px)}}
 @media (max-width:900px){#cierre::before{inset:0 0 34% 0;background-position:76% 20%}#cierre::after{background:linear-gradient(0deg,#0a0402 0%,#0a0402 34%,rgba(10,4,2,0) 62%)}#cierre{justify-content:flex-end}#cierre .cz{padding:96px 0 110px}#cierre .cz-t{font-size:clamp(40px,12.5vw,66px);margin:14px 0 26px}}
+/* pulso sutil en las pestañas de piezas */
+@keyframes tabPulse{0%{box-shadow:0 0 0 0 rgba(252,128,23,.55)}70%{box-shadow:0 0 0 12px rgba(252,128,23,0)}100%{box-shadow:0 0 0 0 rgba(252,128,23,0)}}
+#tabLi[aria-pressed="false"],#tabIg[aria-pressed="false"]{animation:tabPulse 2.2s ease-out infinite}
+#tabLi[aria-pressed="true"],#tabIg[aria-pressed="true"]{animation:none}
+.tabs-seen #tabLi,.tabs-seen #tabIg{animation:none!important}
+@media (prefers-reduced-motion:reduce){
+  #tabLi,#tabIg{animation:none!important}
+}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;transition-delay:0ms!important}
@@ -630,7 +638,7 @@ a.lk:hover{color:var(--chispa)}
 <!-- 10 CIERRE -->
 <section id="cierre" data-title="Cierre">
   <div class="cz">
-    <p class="tag rv" style="--d:0">Brandbook final · Diciembre 2026</p>
+    <p class="tag rv" style="--d:0">Brandbook 2026</p>
     <h2 class="cz-t rv" style="--d:1"><span>Cuestiona.</span><span>Cocrea.</span><span class="o">Comparte.</span></h2>
     <div class="cz-a rv" style="--d:2"><button class="pill" id="toTop" type="button">Volver al inicio ↑</button></div>
   </div>
@@ -686,7 +694,7 @@ a.lk:hover{color:var(--chispa)}
     const li=$('#pzLi'),ig=$('#pzIg'),tl=$('#tabLi'),ti=$('#tabIg'),tx=$('#pzTxt');
     const T={li:'Formato claro: fondo gris suave, el degradado naranja como protagonista y titulares con una palabra en naranja.',ig:'Formato oscuro: fondos negros con luz naranja, caja de vidrio y un mensaje corto por pieza.'};
     const set=k=>{li.hidden=k!=='li';ig.hidden=k!=='ig';tl.setAttribute('aria-pressed',k==='li');ti.setAttribute('aria-pressed',k==='ig');tx.textContent=T[k]};
-    tl.onclick=()=>set('li');ti.onclick=()=>set('ig');
+    const seen=()=>document.body.classList.add('tabs-seen');tl.onclick=()=>{set('li');seen()};ti.onclick=()=>{set('ig');seen()};
     const lb=$('#lb'),im=$('#lbImg');
     const close=()=>{lb.classList.remove('on');im.removeAttribute('src')};
     $$('[data-lb]').forEach(b=>b.addEventListener('click',()=>{im.src=b.dataset.lb;lb.classList.add('on')}));
