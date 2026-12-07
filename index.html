@@ -356,6 +356,32 @@ a.lk:hover{color:var(--chispa)}
 .num-eq{margin-top:22px;font:600 clamp(16px,1.6vw,20px)/1.4 var(--f-title)}
 .num-eq em{font-style:normal;color:var(--chispa)}
 @media (max-width:900px){.num{grid-template-columns:1fr}.num-p{min-height:0}}
+
+/* piezas: certificados y kits de redes */
+.pz{display:grid;grid-template-columns:minmax(240px,.8fr) 2.2fr;gap:clamp(24px,4vw,64px);align-items:center;width:100%;max-width:1400px;margin:0 auto}
+.pz h2.t{font-size:clamp(28px,3.4vw,50px);margin-bottom:14px}
+.pz .lead{font-size:clamp(15px,1.25vw,18px)}
+.pz-tabs{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+.pz-tabs .pill[aria-pressed="true"]{background:#fff;color:#000}
+.pz-g{display:grid;gap:clamp(12px,1.6vw,24px);align-items:start}
+.pz-g[hidden]{display:none}
+.pz-g.c2{grid-template-columns:repeat(2,1fr)}
+.pz-g.c3{grid-template-columns:repeat(3,1fr)}
+.pz-f{display:block;padding:0;border:0;background:none;cursor:zoom-in;border-radius:14px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.45);transition:transform .5s var(--ease),box-shadow .5s}
+.pz-f:hover{transform:translateY(-4px);box-shadow:0 26px 60px rgba(0,0,0,.55)}
+.pz-f img{display:block;width:100%;height:auto}
+.pz-cap{display:block;margin-top:10px;font-size:13px;opacity:.75;text-align:left}
+.pz-g .it{min-width:0}
+.pz-cert .pz-g.c2{max-height:calc(100svh - 230px)}
+@media (min-width:901px){
+#certificados,#piezas{padding:84px var(--pad) 96px}
+#piezas .pz-g.c3 .pz-f img{max-height:calc(100svh - 270px);width:auto;max-width:100%;margin:0 auto}
+#piezas .pz-g.c3 .pz-f{display:flex;justify-content:center;background:transparent}
+}
+.lb{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;padding:4vh 4vw;cursor:zoom-out}
+.lb.on{display:flex}
+.lb img{max-width:100%;max-height:92vh;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+@media (max-width:900px){.pz{grid-template-columns:1fr}.pz-g.c2{grid-template-columns:1fr}.pz-g.c3{grid-template-columns:1fr 1fr}.pz-g.c3 .it:last-child{grid-column:1/-1;max-width:50%;justify-self:center}}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;transition-delay:0ms!important}
@@ -544,7 +570,53 @@ a.lk:hover{color:var(--chispa)}
   </div>
 </section>
 
-<!-- 8 CIERRE -->
+<!-- 8 CERTIFICADOS -->
+<section id="certificados" data-title="Certificados">
+  <div class="pz pz-cert">
+    <div class="rv" style="--d:0">
+      <span class="tag">Papelería</span>
+      <h2 class="t">Certificados</h2>
+      <p class="lead mut">Dos versiones del certificado de formación: clara para imprimir y oscura con glassmorfismo para pantalla. Misma jerarquía, firmas de las fundadoras y el naranja como acento.</p>
+      <p class="lead mut" style="margin-top:10px;font-size:14px">Toca una pieza para verla en grande.</p>
+    </div>
+    <div class="pz-g c2 rv" style="--d:1">
+      <div class="it"><button class="pz-f" data-lb="assets/piezas/cert-claro.webp" aria-label="Ampliar certificado claro"><img src="assets/piezas/cert-claro.webp" alt="Certificado Qypher versión clara: AI Thinking 1, Decide mejor" loading="lazy" width="1800" height="1200"></button><span class="pz-cap">Versión clara · impresión</span></div>
+      <div class="it"><button class="pz-f" data-lb="assets/piezas/cert-oscuro.webp" aria-label="Ampliar certificado oscuro"><img src="assets/piezas/cert-oscuro.webp" alt="Certificado Qypher versión oscura con glassmorfismo" loading="lazy" width="1800" height="1200"></button><span class="pz-cap">Versión oscura · pantalla</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 PIEZAS EN REDES -->
+<section id="piezas" data-title="Piezas gráficas">
+  <div class="pz">
+    <div class="rv" style="--d:0">
+      <span class="tag">Social media kit</span>
+      <h2 class="t">Piezas gráficas</h2>
+      <p class="lead mut" id="pzTxt">Plantillas de LinkedIn: fondo claro, el degradado naranja como protagonista y titulares con una palabra en naranja.</p>
+      <div class="pz-tabs" role="group" aria-label="Elegir red">
+        <button class="pill" id="tabLi" aria-pressed="true">LinkedIn</button>
+        <button class="pill" id="tabIg" aria-pressed="false">Instagram</button>
+      </div>
+      <p class="lead mut" style="margin-top:14px;font-size:14px">Toca una pieza para verla en grande.</p>
+    </div>
+    <div class="rv" style="--d:1">
+      <div class="pz-g c3" id="pzLi">
+        <div class="it"><button class="pz-f" data-lb="assets/piezas/linkedin-base-comun.webp" aria-label="Ampliar pieza LinkedIn: base común"><img src="assets/piezas/linkedin-base-comun.webp" alt="LinkedIn: Cada uno usa la IA a su manera. Falta una base común." loading="lazy" width="1080" height="1350"></button></div>
+        <div class="it"><button class="pz-f" data-lb="assets/piezas/linkedin-equipo.webp" aria-label="Ampliar pieza LinkedIn: equipo"><img src="assets/piezas/linkedin-equipo.webp" alt="LinkedIn: Un equipo con un mismo criterio llega más lejos." loading="lazy" width="1080" height="1350"></button></div>
+        <div class="it"><button class="pz-f" data-lb="assets/piezas/linkedin-400.webp" aria-label="Ampliar pieza LinkedIn: 400 personas"><img src="assets/piezas/linkedin-400.webp" alt="LinkedIn: más de 400 personas formadas, 9 organizaciones, 7 sectores." loading="lazy" width="1080" height="1350"></button></div>
+      </div>
+      <div class="pz-g c3" id="pzIg" hidden>
+        <div class="it"><button class="pz-f" data-lb="assets/piezas/ig-todos-usan-ia.webp" aria-label="Ampliar pieza Instagram: todos usan IA"><img src="assets/piezas/ig-todos-usan-ia.webp" alt="Instagram: Todos usan IA. Ahora falta cuestionar." loading="lazy" width="1080" height="1350"></button></div>
+        <div class="it"><button class="pz-f" data-lb="assets/piezas/ig-ojos.webp" aria-label="Ampliar pieza Instagram: criterio en común"><img src="assets/piezas/ig-ojos.webp" alt="Instagram: Un equipo con un mismo criterio en común." loading="lazy" width="1080" height="1350"></button></div>
+        <div class="it"><button class="pz-f" data-lb="assets/piezas/ig-siluetas.webp" aria-label="Ampliar pieza Instagram: compartido en tu equipo"><img src="assets/piezas/ig-siluetas.webp" alt="Instagram: Lo aprendido queda compartido en tu equipo." loading="lazy" width="1080" height="1350"></button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Vista ampliada"><img alt="" id="lbImg"></div>
+
+<!-- 10 CIERRE -->
 <section id="cierre" data-title="Cierre">
   <svg class="logo rv" style="--d:0;width:min(70%,560px);margin-bottom:28px" viewBox="0 0 1415 382" role="img" aria-label="Qypher"><use href="#qy"/><use href="#rest"/></svg>
   <h2 class="t rv" style="--d:1;font-size:clamp(34px,5vw,72px)">Cuestiona. Cocrea. <em style="font-style:normal;color:var(--chispa)">Comparte.</em></h2>
@@ -573,6 +645,8 @@ a.lk:hover{color:var(--chispa)}
     {x1:'62%',y1:'-28%',x2:'-8%',y2:'50%',x3:'30%',y3:'58%',o3:.4,veil:.66},
     {x1:'30%',y1:'-40%',x2:'70%',y2:'40%',x3:'0%',y3:'55%',o3:.28,veil:.8},
     {x1:'60%',y1:'-35%',x2:'-10%',y2:'50%',x3:'40%',y3:'60%',o3:.3,veil:.8},
+    {x1:'48%',y1:'-32%',x2:'-22%',y2:'38%',x3:'62%',y3:'60%',o3:.28,veil:.8},
+    {x1:'25%',y1:'-30%',x2:'66%',y2:'44%',x3:'8%',y3:'58%',o3:.3,veil:.8},
     {x1:'35%',y1:'-18%',x2:'55%',y2:'48%',x3:'-5%',y3:'62%',o3:.45,veil:.55}
   ];
   const scene=i=>{const s=scenes[i]||scenes[0],r=document.documentElement.style;for(const k in s)r.setProperty('--'+k,s[k])};
@@ -593,6 +667,19 @@ a.lk:hover{color:var(--chispa)}
     show('8');
   })();
 
+
+  /* piezas: pestañas y ampliación */
+  (function(){
+    const li=$('#pzLi'),ig=$('#pzIg'),tl=$('#tabLi'),ti=$('#tabIg'),tx=$('#pzTxt');
+    const T={li:'Plantillas de LinkedIn: fondo claro, el degradado naranja como protagonista y titulares con una palabra en naranja.',ig:'Plantillas de Instagram: fondos oscuros con luz naranja, caja de vidrio y un mensaje corto por pieza.'};
+    const set=k=>{li.hidden=k!=='li';ig.hidden=k!=='ig';tl.setAttribute('aria-pressed',k==='li');ti.setAttribute('aria-pressed',k==='ig');tx.textContent=T[k]};
+    tl.onclick=()=>set('li');ti.onclick=()=>set('ig');
+    const lb=$('#lb'),im=$('#lbImg');
+    const close=()=>{lb.classList.remove('on');im.removeAttribute('src')};
+    $$('[data-lb]').forEach(b=>b.addEventListener('click',()=>{im.src=b.dataset.lb;lb.classList.add('on')}));
+    lb.addEventListener('click',close);
+    addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('on')){e.stopPropagation();close()}},true);
+  })();
   /* navegación */
   const dots=$('#dots'), ml=$('#menuList');
   secs.forEach((s,i)=>{
