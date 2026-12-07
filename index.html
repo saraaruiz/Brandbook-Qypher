@@ -384,12 +384,12 @@ a.lk:hover{color:var(--chispa)}
 @media (max-width:900px){.pz{grid-template-columns:1fr}.pz-g.c2{grid-template-columns:1fr}.pz-g.c3{grid-template-columns:1fr 1fr}.pz-g.c3 .it:last-child{grid-column:1/-1;max-width:50%;justify-self:center}}
 
 /* cierre con imagen final */
-#cierre{position:relative;isolation:isolate;overflow:hidden;align-items:flex-start;text-align:left;padding:0}
-#cierre::before{content:"";position:absolute;inset:0;z-index:-1;background:#0a0402 url(assets/piezas/cierre-final.jpg) 50% 30%/cover no-repeat}
+#cierre{align-items:center;justify-content:center;text-align:left}
+#cierre::before{content:"";display:block;position:relative;order:0;width:min(100%,calc((100svh - 210px)*16/9));max-width:1500px;aspect-ratio:16/9;border-radius:22px;background:#0a0402 url(assets/piezas/cierre-final.jpg) center/100% 100% no-repeat;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.06)}
 #cierre .logo,#cierre h2.t,#cierre .lead{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (max-width:900px){
-#cierre{justify-content:flex-start;padding:96px var(--pad) 120px}
-#cierre::before{position:relative;inset:auto;display:block;width:100%;aspect-ratio:16/9;border-radius:18px;background-size:cover;z-index:0;order:0}
+#cierre{align-items:stretch;justify-content:flex-start;padding:96px var(--pad) 120px}
+#cierre::before{width:100%}
 #cierre .logo,#cierre h2.t,#cierre .lead{position:static;width:auto;height:auto;margin:0;overflow:visible;clip:auto;white-space:normal}
 #cierre .logo{width:min(70%,300px)!important;margin-top:36px!important;margin-bottom:22px!important}
 #cierre h2.t{font-size:clamp(26px,8vw,40px)!important}
