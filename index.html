@@ -592,23 +592,23 @@ a.lk:hover{color:var(--chispa)}
     <div class="rv" style="--d:0">
       <span class="tag">Social media kit</span>
       <h2 class="t">Piezas gráficas</h2>
-      <p class="lead mut" id="pzTxt">Plantillas de LinkedIn: fondo claro, el degradado naranja como protagonista y titulares con una palabra en naranja.</p>
+      <p class="lead mut" id="pzTxt">Formato claro: fondo gris suave, el degradado naranja como protagonista y titulares con una palabra en naranja.</p>
       <div class="pz-tabs" role="group" aria-label="Elegir red">
-        <button class="pill" id="tabLi" aria-pressed="true">LinkedIn</button>
-        <button class="pill" id="tabIg" aria-pressed="false">Instagram</button>
+        <button class="pill" id="tabLi" aria-pressed="true">Formato claro</button>
+        <button class="pill" id="tabIg" aria-pressed="false">Formato oscuro</button>
       </div>
       <p class="lead mut" style="margin-top:14px;font-size:14px">Toca una pieza para verla en grande.</p>
     </div>
     <div class="rv" style="--d:1">
       <div class="pz-g c3" id="pzLi">
-        <div class="it"><button class="pz-f" data-lb="assets/piezas/linkedin-base-comun.webp" aria-label="Ampliar pieza LinkedIn: base común"><img src="assets/piezas/linkedin-base-comun.webp" alt="LinkedIn: Cada uno usa la IA a su manera. Falta una base común." loading="lazy" width="1080" height="1350"></button></div>
-        <div class="it"><button class="pz-f" data-lb="assets/piezas/linkedin-equipo.webp" aria-label="Ampliar pieza LinkedIn: equipo"><img src="assets/piezas/linkedin-equipo.webp" alt="LinkedIn: Un equipo con un mismo criterio llega más lejos." loading="lazy" width="1080" height="1350"></button></div>
-        <div class="it"><button class="pz-f" data-lb="assets/piezas/linkedin-400.webp" aria-label="Ampliar pieza LinkedIn: 400 personas"><img src="assets/piezas/linkedin-400.webp" alt="LinkedIn: más de 400 personas formadas, 9 organizaciones, 7 sectores." loading="lazy" width="1080" height="1350"></button></div>
+        <div class="it"><button class="pz-f" data-lb="assets/piezas/linkedin-base-comun.webp" aria-label="Ampliar pieza clara: base común"><img src="assets/piezas/linkedin-base-comun.webp" alt="Formato claro: Cada uno usa la IA a su manera. Falta una base común." loading="lazy" width="1080" height="1350"></button></div>
+        <div class="it"><button class="pz-f" data-lb="assets/piezas/linkedin-equipo.webp" aria-label="Ampliar pieza clara: equipo"><img src="assets/piezas/linkedin-equipo.webp" alt="Formato claro: Un equipo con un mismo criterio llega más lejos." loading="lazy" width="1080" height="1350"></button></div>
+        <div class="it"><button class="pz-f" data-lb="assets/piezas/linkedin-400.webp" aria-label="Ampliar pieza clara: 400 personas"><img src="assets/piezas/linkedin-400.webp" alt="Formato claro: más de 400 personas formadas, 9 organizaciones, 7 sectores." loading="lazy" width="1080" height="1350"></button></div>
       </div>
       <div class="pz-g c3" id="pzIg" hidden>
-        <div class="it"><button class="pz-f" data-lb="assets/piezas/ig-todos-usan-ia.webp" aria-label="Ampliar pieza Instagram: todos usan IA"><img src="assets/piezas/ig-todos-usan-ia.webp" alt="Instagram: Todos usan IA. Ahora falta cuestionar." loading="lazy" width="1080" height="1350"></button></div>
-        <div class="it"><button class="pz-f" data-lb="assets/piezas/ig-ojos.webp" aria-label="Ampliar pieza Instagram: criterio en común"><img src="assets/piezas/ig-ojos.webp" alt="Instagram: Un equipo con un mismo criterio en común." loading="lazy" width="1080" height="1350"></button></div>
-        <div class="it"><button class="pz-f" data-lb="assets/piezas/ig-siluetas.webp" aria-label="Ampliar pieza Instagram: compartido en tu equipo"><img src="assets/piezas/ig-siluetas.webp" alt="Instagram: Lo aprendido queda compartido en tu equipo." loading="lazy" width="1080" height="1350"></button></div>
+        <div class="it"><button class="pz-f" data-lb="assets/piezas/ig-todos-usan-ia.webp" aria-label="Ampliar pieza oscura: todos usan IA"><img src="assets/piezas/ig-todos-usan-ia.webp" alt="Formato oscuro: Todos usan IA. Ahora falta cuestionar." loading="lazy" width="1080" height="1350"></button></div>
+        <div class="it"><button class="pz-f" data-lb="assets/piezas/ig-ojos.webp" aria-label="Ampliar pieza oscura: criterio en común"><img src="assets/piezas/ig-ojos.webp" alt="Formato oscuro: Un equipo con un mismo criterio en común." loading="lazy" width="1080" height="1350"></button></div>
+        <div class="it"><button class="pz-f" data-lb="assets/piezas/ig-siluetas.webp" aria-label="Ampliar pieza oscura: compartido en tu equipo"><img src="assets/piezas/ig-siluetas.webp" alt="Formato oscuro: Lo aprendido queda compartido en tu equipo." loading="lazy" width="1080" height="1350"></button></div>
       </div>
     </div>
   </div>
@@ -671,7 +671,7 @@ a.lk:hover{color:var(--chispa)}
   /* piezas: pestañas y ampliación */
   (function(){
     const li=$('#pzLi'),ig=$('#pzIg'),tl=$('#tabLi'),ti=$('#tabIg'),tx=$('#pzTxt');
-    const T={li:'Plantillas de LinkedIn: fondo claro, el degradado naranja como protagonista y titulares con una palabra en naranja.',ig:'Plantillas de Instagram: fondos oscuros con luz naranja, caja de vidrio y un mensaje corto por pieza.'};
+    const T={li:'Formato claro: fondo gris suave, el degradado naranja como protagonista y titulares con una palabra en naranja.',ig:'Formato oscuro: fondos negros con luz naranja, caja de vidrio y un mensaje corto por pieza.'};
     const set=k=>{li.hidden=k!=='li';ig.hidden=k!=='ig';tl.setAttribute('aria-pressed',k==='li');ti.setAttribute('aria-pressed',k==='ig');tx.textContent=T[k]};
     tl.onclick=()=>set('li');ti.onclick=()=>set('ig');
     const lb=$('#lb'),im=$('#lbImg');
