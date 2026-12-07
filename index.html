@@ -137,6 +137,16 @@ a.lk:hover{color:var(--chispa)}
 .sw .ratio{font:600 12px var(--f-text);padding:6px 10px;border-radius:999px;background:rgba(0,0,0,.22);align-self:flex-start}
 .sw.l .ratio{background:rgba(0,0,0,.08)}
 .sw-n{margin-top:12px}.sw-n b{display:block;font:600 16px var(--f-title)}.sw-n span{display:block;font-size:14px;opacity:.78;line-height:1.45;margin-top:3px}
+@media (min-width:901px){
+#color{padding:92px var(--pad) 96px}
+#color h2.t{font-size:clamp(28px,min(3.4vw,5.2vh),48px)}
+#color .grad{height:clamp(80px,14vh,150px)}
+#color .grad-cap{max-width:110ch;margin:14px 0 16px;font-size:clamp(14px,min(1.2vw,2vh),17px)}
+#color .sw-g{gap:12px}
+#color .sw{aspect-ratio:auto;height:clamp(130px,25vh,260px);padding:16px}
+#color .sw-n{margin-top:10px}
+#color .sw-n span{font-size:13.5px;line-height:1.4}
+}
 
 /* propuestas y versiones: escenario + probar sobre */
 .two{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(28px,4vw,70px);align-items:start}
@@ -384,7 +394,7 @@ a.lk:hover{color:var(--chispa)}
 
 <!-- 3 COLOR -->
 <section id="color" data-title="Color">
-  <h2 class="t rv" style="--d:0;font-size:clamp(30px,4vw,56px);margin-bottom:22px">Paleta de color</h2>
+  <h2 class="t rv" style="--d:0;margin-bottom:14px">Paleta de color</h2>
   <div class="grad rv" style="--d:1" role="img" aria-label="Degradado de Qypher: blanco, naranja, rojo, negro"></div>
   <p class="grad-cap rv" style="--d:2">El naranja es el color con el que Qypher se diferencia: energía y calidez en un sector dominado por azules y morados. El degradado lo pone en movimiento, de la luz al calor profundo y al negro, como la energía mínima que provoca un cambio. Se usa como fondo y atmósfera, no como relleno de texto.</p>
   <div class="sw-g" id="swG"></div>
