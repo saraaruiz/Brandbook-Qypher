@@ -401,6 +401,14 @@ a.lk:hover{color:var(--chispa)}
 #tabLi[aria-pressed="false"],#tabIg[aria-pressed="false"]{animation:tabPulse 2.2s ease-out infinite}
 #tabLi[aria-pressed="true"],#tabIg[aria-pressed="true"]{animation:none}
 .tabs-seen #tabLi,.tabs-seen #tabIg{animation:none!important}
+/* identidad líquida */
+.liq{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(28px,5vw,80px);align-items:center;width:100%;max-width:1300px;margin:0 auto}
+.liq h2.t{font-size:clamp(40px,6vw,96px);line-height:1;letter-spacing:-.03em}
+.liq-c{display:grid;gap:16px}
+.liq-c article{padding:clamp(20px,2.4vw,34px);border-radius:26px}
+.liq-c h3{font:600 clamp(20px,1.9vw,28px)/1.15 var(--f-title);margin-bottom:10px;letter-spacing:-.01em}
+.liq-c p{font-size:clamp(15px,1.25vw,18px);line-height:1.55;opacity:.88}
+@media (max-width:900px){.liq{grid-template-columns:1fr}.liq h2.t{font-size:clamp(38px,11vw,64px)}}
 /* portada: índice en chips */
 #portada .idx{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px;max-width:900px}
 #portada .chip{font:600 14px/1 var(--f-text);padding:11px 16px;min-height:40px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fff;cursor:pointer;transition:background-color .3s,transform .3s var(--ease),border-color .3s}
@@ -466,10 +474,10 @@ a.lk:hover{color:var(--chispa)}
 <section id="portada" data-title="Portada">
   <h1><span class="lm"><span style="--d:1">BRAND</span></span><span class="lm"><span style="--d:2">BOOK</span></span></h1>
   <nav class="idx" aria-label="Contenido del brandbook">
-    <button class="chip rv" style="--d:3" data-go="1">Voz</button><button class="chip rv" style="--d:3.4" data-go="2">Color</button><button class="chip rv" style="--d:3.8" data-go="3">Logotipo</button><button class="chip rv" style="--d:4.2" data-go="4">Numerología</button><button class="chip rv" style="--d:4.6" data-go="5">Legibilidad</button><button class="chip rv" style="--d:5" data-go="6">Tipografía</button><button class="chip rv" style="--d:5.4" data-go="7">Jerarquía</button><button class="chip rv" style="--d:5.8" data-go="8">Papelería</button><button class="chip rv" style="--d:6.2" data-go="9">Piezas gráficas</button>
+    <button class="chip rv" style="--d:3" data-go="1">Voz</button><button class="chip rv" style="--d:3.4" data-go="2">Color</button><button class="chip rv" style="--d:3.8" data-go="3">Logotipo</button><button class="chip rv" style="--d:4.2" data-go="4">Numerología</button><button class="chip rv" style="--d:4.6" data-go="5">Legibilidad</button><button class="chip rv" style="--d:5" data-go="6">Tipografía</button><button class="chip rv" style="--d:5.4" data-go="7">Jerarquía</button><button class="chip rv" style="--d:5.8" data-go="8">Identidad líquida</button><button class="chip rv" style="--d:6.2" data-go="9">Papelería</button><button class="chip rv" style="--d:6.6" data-go="10">Piezas gráficas</button>
   </nav>
-  <p class="sub rv" style="--d:6">2026</p>
-  <div class="foot rv" style="--d:6.6">
+  <p class="sub rv" style="--d:7">2026</p>
+  <div class="foot rv" style="--d:7.4">
     <button class="btn" data-go="1">Empezar <span aria-hidden="true">→</span></button>
   </div>
 </section>
@@ -611,7 +619,21 @@ a.lk:hover{color:var(--chispa)}
   </div>
 </section>
 
-<!-- 8 CERTIFICADOS -->
+<!-- 8 IDENTIDAD LÍQUIDA -->
+<section id="liquida" data-title="Identidad líquida">
+  <div class="liq">
+    <div>
+      <span class="tag rv" style="--d:0">Identidad líquida</span>
+      <h2 class="t rv" style="--d:1">Una identidad<br>que <em style="font-style:normal;color:var(--chispa)">fluye</em></h2>
+    </div>
+    <div class="liq-c">
+      <article class="glass-p rv" style="--d:2"><h3>Líquida</h3><p>Qypher no se ve como tecnología fría. La cinta en degradado cambia de forma, la luz se derrama sobre el fondo y cada pieza se adapta al formato sin perder su esencia.</p></article>
+      <article class="glass-p rv" style="--d:3"><h3>De jugo a luz</h3><p>El jugo de naranja fue el punto de partida: frescura, cercanía, nada artificial. La marca conserva ese significado y lo lleva a imágenes orgánicas de luz y movimiento, sin naranjas literales.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- 9 CERTIFICADOS -->
 <section id="certificados" data-title="Certificados">
   <div class="pz pz-cert">
     <div class="rv" style="--d:0">
@@ -688,6 +710,7 @@ a.lk:hover{color:var(--chispa)}
     {x1:'62%',y1:'-28%',x2:'-8%',y2:'50%',x3:'30%',y3:'58%',o3:.4,veil:.66},
     {x1:'30%',y1:'-40%',x2:'70%',y2:'40%',x3:'0%',y3:'55%',o3:.28,veil:.8},
     {x1:'60%',y1:'-35%',x2:'-10%',y2:'50%',x3:'40%',y3:'60%',o3:.3,veil:.8},
+    {x1:'70%',y1:'-20%',x2:'10%',y2:'60%',x3:'45%',y3:'30%',o3:.45,veil:.6},
     {x1:'48%',y1:'-32%',x2:'-22%',y2:'38%',x3:'62%',y3:'60%',o3:.28,veil:.8},
     {x1:'25%',y1:'-30%',x2:'66%',y2:'44%',x3:'8%',y3:'58%',o3:.3,veil:.8},
     {x1:'35%',y1:'-18%',x2:'55%',y2:'48%',x3:'-5%',y3:'62%',o3:.45,veil:.55}
